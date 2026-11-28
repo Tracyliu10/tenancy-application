@@ -92,6 +92,16 @@
 .application-mode{padding:22px;border:1px solid #c4d5c8;border-radius:12px;background:#f4f8f1;margin-bottom:18px}.application-mode label{font-weight:750}.application-mode select{display:block;margin-top:10px}.panel[hidden],form[hidden],aside[hidden],.handoff[hidden]{display:none}
 
 .field[hidden]{display:none!important}
+
+/* Keep native iOS date controls within the available form width. */
+input[type=date]{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;text-align:left}
+input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:left}
+input[type=date]::-webkit-datetime-edit{min-width:0;padding:0}
+@media(max-width:600px){
+  .grid>.date-field{grid-column:1/-1}
+  input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;font-size:16px;line-height:1.4}
+  .signature input[type=date]{max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -490,6 +500,7 @@ function field([key, label, english, type, required, wide]) {
     }
     if (['text','email','tel'].includes(type)) control.maxLength = 200;
   }
+  if (type === 'date') wrap.classList.add('date-field');
   if (['postcode','currentPostcode'].includes(key)) control.inputMode = 'numeric';
   const nameExample = /^(surname|relativeSurname[12])$/.test(key) ? 'Zhang'
     : /^(given|relativeGiven[12])$/.test(key) ? 'San' : '';
@@ -837,6 +848,13 @@ function updateInspection() {
   const selected = value('inspected');
   const needed = selected === 'No';
   const tenantChoosing = customerMode || (roleChosen && !salesMode);
+  if (tenantChoosing) {
+    if (!inspection.isConnected) {
+      panels.children[3].insertBefore(inspection,panels.children[3].querySelector('.group'));
+    }
+  } else {
+    inspection.remove();
+  }
   inspection.hidden = !tenantChoosing;
   unseenBox.hidden = !tenantChoosing || !needed;
   controls.get('inspected').required = tenantChoosing;
