@@ -102,6 +102,7 @@ input[type=date]::-webkit-datetime-edit{min-width:0;padding:0}
   input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px;font-size:16px;line-height:1.4}
   .signature input[type=date]{max-width:100%}
 }
+.application-recovery{margin-top:14px}.application-recovery summary{cursor:pointer;color:#174939}.application-recovery label{display:block;margin-top:12px;font-size:13px}.application-recovery textarea{display:block;margin:8px 0;font-weight:400}.application-recovery button{margin-top:8px}
 </style>
 </head>
 <body>
@@ -949,6 +950,35 @@ for (const [mode,zh,en] of [['self','租客本人','Tenant'],['sales','销售代
   modeSelect.append(option);
 }
 modePicker.append(modeLabel);
+const recovery = element('details','','application-recovery');
+recovery.append(translated('summary',()=>t('销售修改已有申请（导入原签署链接）','Sales: edit an existing application')));
+const recoveryLabel = element('label');
+recoveryLabel.append(translated('span',()=>t('粘贴之前发给租客的完整签署链接','Paste the complete signing link previously sent to the tenant')));
+const recoveryInput = element('textarea');
+recoveryInput.rows = 3;
+recoveryInput.setAttribute('aria-label','Existing application signing link');
+recoveryLabel.append(recoveryInput);
+const restoreButton = translated('button',()=>t('恢复资料并修改','Restore application for editing'));
+restoreButton.type = 'button';
+restoreButton.addEventListener('click',async()=>{
+  let hash;
+  try {
+    const url = new URL(recoveryInput.value.trim());
+    if (!['https:','http:','file:'].includes(url.protocol) ||
+        (!url.hash.startsWith('#sign=') && !url.hash.startsWith('#application='))) throw Error('Invalid link');
+    hash = url.hash;
+  } catch {
+    notice.textContent = t('请粘贴完整的申请签署链接。','Paste a complete application signing link.');
+    return;
+  }
+  if (roleChosen && !window.confirm(t('恢复将替换当前填写的资料，并清除当前签名。是否继续？','Restoring replaces the current details and clears signatures. Continue?'))) return;
+  restoreButton.disabled = true;
+  try { await openSigningLink(true,hash); }
+  finally { restoreButton.disabled = false; }
+});
+recovery.append(recoveryLabel,restoreButton);
+modePicker.append(recovery);
+
 handoff.before(modePicker);
 modeSelect.addEventListener('change',()=>{
   roleChosen = ['sales','self'].includes(modeSelect.value);
@@ -1005,17 +1035,17 @@ async function createSigningLink() {
     next.disabled = false;
   }
 }
-async function openSigningLink() {
-  if (!location.hash.startsWith('#sign=') && !location.hash.startsWith('#application=')) return;
+async function openSigningLink(editing = false, applicationHash = location.hash) {
+  if (!applicationHash.startsWith('#sign=') && !applicationHash.startsWith('#application=')) return;
   next.disabled = true;
   try {
     let text;
-    if (location.hash.startsWith('#application=')) {
-      const raw = location.hash.slice(13);
+    if (applicationHash.startsWith('#application=')) {
+      const raw = applicationHash.slice(13);
       if (raw.length > 120000) throw Error('Invalid link');
       text = decodeURIComponent(raw);
     } else {
-      const raw = location.hash.slice(6);
+      const raw = applicationHash.slice(6);
       if (raw.length > 40000) throw Error('Invalid link');
       const padded = raw.replaceAll('-','+').replaceAll('_','/') + '='.repeat((4-raw.length%4)%4);
       const bytes = Uint8Array.from(atob(padded),c=>c.charCodeAt(0));
@@ -1030,6 +1060,17 @@ async function openSigningLink() {
     for (const [key,control] of controls) {
       if (control.closest('.signature') || ['agreement','inspected'].includes(key)) continue;
       if (typeof data.data[key] === 'string') control.value = data.data[key].slice(0,1000);
+    }
+    if (editing) {
+      customerMode = false;
+      modeSelect.value = 'sales';
+      modeSelect.dispatchEvent(new Event('change'));
+      modePicker.hidden = false;
+      reached = 3;
+      setLanguage(data.language === 'en' ? 'en' : 'zh');
+      notice.textContent = t('原申请资料已恢复，可修改后生成新的客户签署链接。请让租客使用新链接重新签署。','Application restored. Edit the details and create a new signing link for the tenant to review and sign.');
+      form.scrollIntoView({block:'start'});
+      return;
     }
     salesMode = false;
     customerMode = true;
@@ -1046,6 +1087,10 @@ async function openSigningLink() {
     setLanguage(data.language === 'en' ? 'en' : 'zh');
     document.querySelector('.privacy p').textContent = t('完成签署后请保存 PDF 并发送给销售。','Save and send the PDF to your sales consultant after signing.');
   } catch {
+    if (editing) {
+      notice.textContent = t('无法读取此链接，请粘贴完整的客户签署链接。','Cannot read this link. Paste the complete customer signing link.');
+      return;
+    }
     form.hidden = true;
     handoff.textContent = '签署链接无效，请联系销售重新发送。 Invalid signing link. Request a replacement from your sales consultant.';
   } finally {
