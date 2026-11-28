@@ -90,6 +90,8 @@
 .original-fact-icon{width:29px;height:28px}
 }
 .application-mode{padding:22px;border:1px solid #c4d5c8;border-radius:12px;background:#f4f8f1;margin-bottom:18px}.application-mode label{font-weight:750}.application-mode select{display:block;margin-top:10px}.panel[hidden],form[hidden],aside[hidden],.handoff[hidden]{display:none}
+
+.field[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -834,9 +836,11 @@ let previousInspection = '';
 function updateInspection() {
   const selected = value('inspected');
   const needed = selected === 'No';
-  inspection.hidden = salesMode;
-  unseenBox.hidden = salesMode || !needed;
-  controls.get('inspected').required = !salesMode;
+  const tenantChoosing = customerMode || (roleChosen && !salesMode);
+  inspection.hidden = !tenantChoosing;
+  unseenBox.hidden = !tenantChoosing || !needed;
+  controls.get('inspected').required = tenantChoosing;
+  if (!tenantChoosing) controls.get('inspected').value = '';
   controls.get('unseenDate').required = !salesMode && needed;
   for (const sig of signatures.values()) {
     sig.box.hidden = salesMode;
