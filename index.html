@@ -123,12 +123,13 @@ input[type=date]::-webkit-datetime-edit{min-width:0;padding:0}
 </form>
 </main>
 </div>
-<footer><span>INNDEAVOR · Tenancy Application <small>EN-PDF-02</small></span><span>Suite A, Level 13, UTS Central Building (CB02) 61 Broadway, Ultimo NSW 2007</span></footer>
+<footer><span>INNDEAVOR · Tenancy Application <small>EN-PDF-04</small></span><span>Suite A, Level 13, UTS Central Building (CB02) 61 Broadway, Ultimo NSW 2007</span></footer>
 </div>
 <script>
 let language = 'zh';
 const localized = [];
-const t = (zh, en) => language === 'en' ? en : (zh === en ? en : zh+' / '+en);
+const t = (zh, en) => language === 'en' ? en : zh;
+const fieldText = (zh,en) => language === 'en' || zh === en ? en : zh+' / '+en;
 const stageTitles = ['Property & lease','Applicant details','Contacts & payments','Declaration & signatures','Review & export'];
 const stageLeads = [
   'Enter the property and lease details agreed with your sales consultant.',
@@ -139,9 +140,9 @@ const stageLeads = [
 ];
 const groupLabel = heading => t(...heading.split(' · '));
 const signTitle = key => ({
-  declaration: t('签字 1 · 申请声明','Signature 1 · Application declaration'),
-  holding: t('签字 2 · 留房费条款','Signature 2 · Holding fee terms'),
-  unseen: t('签字 3 · 看房及租赁义务确认书','Signature 3 · Property inspection and tenancy obligations acknowledgement'),
+  declaration: fieldText('签字 1 · 申请声明','Signature 1 · Application declaration'),
+  holding: fieldText('签字 2 · 留房费条款','Signature 2 · Holding fee terms'),
+  unseen: fieldText('签字 3 · 看房及租赁义务确认书','Signature 3 · Property inspection and tenancy obligations acknowledgement'),
 })[key];
 
 const choices = {
@@ -443,9 +444,9 @@ function element(tag, text, className) {
 function field([key, label, english, type, required, wide]) {
   const wrap = element('label','',wide ? 'field wide' : 'field');
   const heading = element('span');
-  const title = document.createTextNode(t(label,english));
+  const title = document.createTextNode(fieldText(label,english));
   heading.append(title);
-  localized.push(() => { title.data = t(label,english); });
+  localized.push(() => { title.data = fieldText(label,english); });
   if (required) heading.append(element('b',' *','required'));
   wrap.append(heading);
   const control = element(Array.isArray(type) ? 'select' : type === 'textarea' ? 'textarea' : 'input');
@@ -564,7 +565,7 @@ for (const [index, stage] of stages.entries()) {
   const panel = element('section','','panel');
   const title = translated('h2',()=>t(stage.title,stageTitles[index]));
   title.tabIndex = -1;
-  panel.append(element('div',`STEP 0${index+1} / ${stage.en}`,'kicker'),title,translated('p',()=>t(stage.lead,stageLeads[index]),'lead'));
+  panel.append(translated('div',()=>t(`步骤 0${index+1}`,`STEP 0${index+1} / ${stage.en}`),'kicker'),title,translated('p',()=>t(stage.lead,stageLeads[index]),'lead'));
   for (const [heading, fields] of stage.groups) {
     const group = element('section','','group');
     const grid = element('div','','grid');
@@ -974,7 +975,10 @@ async function createSigningLink() {
       if (encoded.length + 6 < suffix.length) suffix = '#sign='+encoded;
     }
     const base = location.protocol === 'file:' ? 'https://apply.inndeavor.com/' : location.origin+location.pathname;
-    linkOutput.value = base+suffix;
+    const signingPage = new URL(base);
+    signingPage.searchParams.set('v','EN-PDF-04');
+    signingPage.searchParams.set('lang',language);
+    linkOutput.value = signingPage.href+suffix;
     linkOutput.hidden = false;
     linkPanel.hidden = false;
     linkOutput.select();
@@ -1036,7 +1040,8 @@ async function openSigningLink(editing = false, applicationHash = location.hash)
     for (const sig of signatures.values()) sig.box.hidden = false;
     handoff.replaceChildren(translated('strong',()=>t('客户检查与签署','Customer review and signing')),translated('p',()=>t('请逐页检查销售填写的资料，然后完成签署。如资料有误，请联系销售重新生成链接。','Review every page, then sign. Contact your sales consultant for a replacement link if any details are incorrect.')));
     updateInspection();
-    setLanguage(data.language === 'en' ? 'en' : 'zh');
+    const requestedLanguage = new URLSearchParams(location.search).get('lang') || data.language;
+    setLanguage(requestedLanguage === 'en' ? 'en' : 'zh');
     document.querySelector('.privacy p').textContent = t('完成签署后请保存 PDF 并发送给销售。','Save and send the PDF to your sales consultant after signing.');
   } catch {
     if (editing) {
