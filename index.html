@@ -103,6 +103,8 @@ input[type=date]::-webkit-datetime-edit{min-width:0;padding:0}
   .signature input[type=date]{max-width:100%}
 }
 .application-recovery{margin-top:14px}.application-recovery summary{cursor:pointer;color:#174939}.application-recovery label{display:block;margin-top:12px;font-size:13px}.application-recovery textarea{display:block;margin:8px 0;font-weight:400}.application-recovery button{margin-top:8px}
+.field>span,.signature h3,.signature p,.panel h2,.lead,.application-mode label,.handoff{overflow-wrap:anywhere}.field>span{line-height:1.5}.steps button{white-space:normal}
+.terms{line-height:1.7;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}.group>h3,.signature h3{line-height:1.5}
 </style>
 </head>
 <body>
@@ -121,12 +123,12 @@ input[type=date]::-webkit-datetime-edit{min-width:0;padding:0}
 </form>
 </main>
 </div>
-<footer><span>INNDEAVOR · Tenancy Application <small>版本 VIEWING-01</small></span><span>Suite A, Level 13, UTS Central Building (CB02) 61 Broadway, Ultimo NSW 2007</span></footer>
+<footer><span>INNDEAVOR · Tenancy Application <small>EN-PDF-02</small></span><span>Suite A, Level 13, UTS Central Building (CB02) 61 Broadway, Ultimo NSW 2007</span></footer>
 </div>
 <script>
 let language = 'zh';
 const localized = [];
-const t = (zh, en) => language === 'en' ? en : zh;
+const t = (zh, en) => language === 'en' ? en : (zh === en ? en : zh+' / '+en);
 const stageTitles = ['Property & lease','Applicant details','Contacts & payments','Declaration & signatures','Review & export'];
 const stageLeads = [
   'Enter the property and lease details agreed with your sales consultant.',
@@ -164,37 +166,29 @@ function translated(tag, getText, className) {
 </script>
 <script>
 const terms = {
-  "declaration": "I apply to rent the property identified in this application and acknowledge that my application is subject to the landlord’s approval. If approved, I intend to enter into a residential tenancy agreement prepared by Inndeavor. I declare that the information in this application is true and accurate to the best of my knowledge, is provided voluntarily, and that I am not bankrupt. I authorise Inndeavor, to the extent permitted by law, to obtain relevant information from my current or former landlord or agent, referees, employers and tenancy databases to assess my application. I consent to the lawful use and disclosure of my personal information for assessing this application, communicating with the landlord, preparing and administering the tenancy, arranging necessary services and tradespeople, handling rental bonds, and dealing with relevant authorities, tribunals, courts, legal advisers or debt recovery providers where necessary. Any tenancy database enquiry or listing must comply with applicable law. I understand that failing to provide information reasonably necessary to assess this application may prevent it from being processed. If I request assistance with utility connections, I consent to the disclosure of the information necessary to the relevant utility providers for arranging and confirming those services, and acknowledge that Inndeavor or its employees may receive a benefit from the connection. I acknowledge that I decide whether to personally inspect the property. If I proceed without a personal inspection and subsequently enter into a legally binding tenancy agreement, I agree to fulfil my obligations under that agreement and applicable law and accept any liability for which I am legally responsible. Not personally inspecting the property does not, of itself, release me from those obligations or entitle me to terminate the agreement. Nothing in this declaration excludes or limits any rights that cannot lawfully be excluded, or relieves the landlord or agent of any statutory obligations. By signing below, I confirm that I have read and understood this declaration, including the personal information authorisation and property inspection and tenancy obligations confirmation.",
+  "declaration": "I apply to rent the property identified in this application and acknowledge that my application is subject to the landlord’s approval. If approved, I intend to enter into a residential tenancy agreement prepared by Inndeavor. I declare that the information in this application is true and accurate to the best of my knowledge, is provided voluntarily, and that I am not bankrupt.\n\nI authorise Inndeavor, to the extent permitted by law, to obtain relevant information from my current or former landlord or agent, referees, employers and tenancy databases to assess my application. I consent to the lawful use and disclosure of my personal information for assessing this application, communicating with the landlord, preparing and administering the tenancy, arranging necessary services and tradespeople, handling rental bonds, and dealing with relevant authorities, tribunals, courts, legal advisers or debt recovery providers where necessary. Any tenancy database enquiry or listing must comply with applicable law. I understand that failing to provide information reasonably necessary to assess this application may prevent it from being processed.\n\nIf I request assistance with utility connections, I consent to the disclosure of the information necessary to the relevant utility providers for arranging and confirming those services, and acknowledge that Inndeavor or its employees may receive a benefit from the connection.\n\nI acknowledge that I decide whether to personally inspect the property. If I proceed without a personal inspection and subsequently enter into a legally binding tenancy agreement, I agree to fulfil my obligations under that agreement and applicable law and accept any liability for which I am legally responsible. Not personally inspecting the property does not, of itself, release me from those obligations or entitle me to terminate the agreement. Nothing in this declaration excludes or limits any rights that cannot lawfully be excluded, or relieves the landlord or agent of any statutory obligations.\n\nBy signing below, I confirm that I have read and understood this declaration, including the personal information authorisation and property inspection and tenancy obligations confirmation.",
   "utilities": "If yes, please carry out the following process:\n1. Please provide your room address, move-in date, passport information, phone number and email address.\n2. We will assist you to connect the required utilities after receiving your application materials. After that, the energy company will call you to confirm the address and personal information. If utilities are not connected in time due to your own reasons (such as the telephone can not be connected, etc.), you shall take all responsible for it.\nPlease be noticed:\n(1) we only assist you to open the utilities account. All problems and disputes between you and the energy company, including abnormal bills and consumption problems, need you to contact the energy company directly. The Final Interpretation Right belongs to the energy company.\n(2) Please contact the energy company to shut down the utilities in time when checking out.",
   "holding": "The holding fee (not exceeding 1 week’s rent) keeps the premises off the market for the prospective tenant for 7 days.\nIn consideration of the above holding fee paid by the prospective tenant, the Inndeavor accommodation provider acknowledges that:\ni. The application for tenancy has been approved by the landlord; and\nii. During this period, the premises will not be reserved for any other applicant, nor will a holding fee be received from any other applicant, pending the making of a residential tenancy agreement; and\niii. If the prospective tenant(s) decide not to enter into such an agreement, the landlord may retain the whole fee; and\niv. If a residential tenancy agreement is entered into, the holding fee is to be paid towards rent for the residential premises concerned.\nv. The whole of the fee will be refunded to the prospective tenant if:\na) The entering into of the residential tenancy agreement is conditional on the landlord carrying out repairs or other work and the landlord does not carry out the repairs or other work during the specified period\nb) The landlord/Inndeavor have failed to disclose a material fact(s) or made misrepresentation(s) before entering into the residential tenancy agreement.\n",
   "id": "A minimum of 100 points is required for each applicant.\n-Points must be made up from each section A, B and C as shown\nA) Proof of Identity (30 Points)\nYou must provide one of the following:\n- Passport + Visa\n- COE (if have) / Driver’s licence (if have)\n- Birth Certificate + Photo ID\nB) Proof of Income (30 Points)\nYou must provide one of the following:\n- Last Pay Advice\n- Current Centerlink Statement\n- Current Bank Statement (must show\nsufficient funds to meet rental payments)\nC) Supporting Documentation (40 Points)\nYou must provide at least 40 points of the\nfollowing documentation:\n- Current Rental Ledger (from Agent) – 40 points\n- Last 2 Rent Receipts – 20 points\n- Two Written References – 20 points\n- Recent Rates Notice – 30 points\n- Vehicle Registration Papers – 10 points\n- Current Electricity/Phone Account – 10 points\n(Minimum of 40 points required)\nPlease Note: The points system has been designed to suit the majority of our applicants. If you are\nrenting for the first time or have difficulty achieving 100 points, please call us to discuss."
 };
 
-const chineseTerms = {
-  utilities: `若选择协助开通，请提供房屋地址、入住日期、护照信息、电话号码及电子邮箱。收到申请材料后，我们会协助开通所需公用服务。能源公司会致电确认地址和个人信息。如因本人原因（例如电话无法接通）未能按时开通，由本人承担责任。
-我们仅协助开设公用服务账户。异常账单、用量等问题及争议，请直接联系能源公司处理，最终解释权归能源公司。退租时，请及时联系能源公司关闭服务。`,
-  id: `每位申请人至少须提供 100 分证明材料，并按下列 A、B、C 三类提供。
-A. 身份证明（30 分），以下任选一项：护照和签证、COE（如有）／驾照（如有）、出生证明和带照片的身份证明。
-B. 收入证明（30 分），以下任选一项：最新工资单、当前 Centrelink 账单、当前银行对账单（须显示足够资金支付租金）。
-C. 补充材料（至少 40 分）：
-- 中介出具的当前租金台账（40 分）
-- 最近两份租金收据（20 分）
-- 两份书面推荐信（20 分）
-- 近期市政费通知单（30 分）
-- 车辆登记文件（10 分）
-- 当前电费或电话账单（10 分）
-如首次租房或难以凑足 100 分，请致电咨询。`,
-};
-function displayTerms(key, onScreen = false) {
-  if (key === 'declaration' || key === 'holding') return terms[key];
-  if (language === 'en') return terms[key];
-  const original = '\n\n英文原文 / English original\n' + terms[key];
-  return '中文参考译文\n' + chineseTerms[key] + (onScreen || key === 'declaration' || key === 'holding' ? original : '');
+function displayTerms(key) {
+  return terms[key];
 }
+
 </script>
 <script>
 // Render text and handwritten signatures with the device's fonts, including CJK.
 function buildReport() {
+  const selectedLanguage = language;
+  try {
+    language = 'en';
+    return buildEnglishReport();
+  } finally {
+    language = selectedLanguage;
+  }
+}
+function buildEnglishReport() {
   const width = 1190;
   const height = 1684;
   const margin = 78;
@@ -431,7 +425,7 @@ const next = document.querySelector('#next');
 const back = document.querySelector('#back');
 const controls = new Map();
 const signatures = new Map();
-const unseenTerms = "ACKNOWLEDGEMENT & RELEASE TENANCY AGREEMENT FOR UNSEEN\nPROPERTY\nPROPERTY ADDRESS:\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026....................\n(the Property)\nMy inspection status is recorded above. The following acknowledgements and provisions apply only if I selected No (I have not personally inspected the Property). In that case, I confirm that I choose to proceed with this application (the Application) without a personal inspection. If approved as a tenant, and notwithstanding that\nI have not personally inspected the Property, I intend to sign a Residential Tenancy Agreement (RTA) /\nOccupancy Agreement (OA) in relation to the Property. Accordingly, I confirm and\nacknowledge that:\n( 1) Inndeavor recommends that I personally inspect the Property prior to submitting\nthe Application.\n( 2) Notwithstanding Inndeavor recommendation to inspect the Property, I intend to\nsubmit the Application to Inndeavor for its review without having personally inspected the\nProperty.\n( 3) I have reviewed certain marketing materials (which may include photos, drawings, visual\nrecordings and plans) provided by Inndeavor in relation to the Property (the Marketing\nMaterials). Despite Inndeavor best endeavours, I understand that the Marketing Materials\ncannot provide a complete representation of the Property compared to a personal inspection as\nrecommended by Inndeavor.\n( 4) I have conducted research about the Property, including comparable rentals and location, and I\nam satisfied with the offer to lease the Property based on this research and the Marketing Materials\nprovided by Inndeavor.\n(5) If my application is approved by Inndeavor, I request that Inndeavor\nforward to me the RTA / OA for execution.\n(6) I understand that after signing the RTA / OA, I:\n(a) am bound by the terms and conditions of the RTA / OA;\n( b) am bound by relevant legislation and regulations, including the Residential Tenancies Act 2010\n(NSW).\n(c) accept the inclusions and condition of the Property, some of which were outlined in the Marketing Materials.\n( d) will complete the entry condition report as per regulations once I have entered the property.\n(e) release Inndeavor from all claims that I may have against Inndeavor\nhowsoever arising from, relating to, associated with or concerning any facts in relation to the Marketing\nMaterials, the Application, the RTA / OA and / or my decision to execute the RTA / OA.";
+const unseenTerms = "ACKNOWLEDGEMENT & RELEASE TENANCY AGREEMENT FOR UNSEEN PROPERTY\n\nPROPERTY ADDRESS:\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026....................\n\n(the Property)\n\nMy inspection status is recorded above. The following acknowledgements and provisions apply only if I selected No (I have not personally inspected the Property). In that case, I confirm that I choose to proceed with this application (the Application) without a personal inspection. If approved as a tenant, and notwithstanding that I have not personally inspected the Property, I intend to sign a Residential Tenancy Agreement (RTA) / Occupancy Agreement (OA) in relation to the Property. Accordingly, I confirm and acknowledge that:\n\n( 1) Inndeavor recommends that I personally inspect the Property prior to submitting the Application.\n\n( 2) Notwithstanding Inndeavor recommendation to inspect the Property, I intend to submit the Application to Inndeavor for its review without having personally inspected the Property.\n\n( 3) I have reviewed certain marketing materials (which may include photos, drawings, visual recordings and plans) provided by Inndeavor in relation to the Property (the Marketing Materials). Despite Inndeavor best endeavours, I understand that the Marketing Materials cannot provide a complete representation of the Property compared to a personal inspection as recommended by Inndeavor.\n\n( 4) I have conducted research about the Property, including comparable rentals and location, and I am satisfied with the offer to lease the Property based on this research and the Marketing Materials provided by Inndeavor.\n\n(5) If my application is approved by Inndeavor, I request that Inndeavor forward to me the RTA / OA for execution.\n\n(6) I understand that after signing the RTA / OA, I:\n\n(a) am bound by the terms and conditions of the RTA / OA;\n\n( b) am bound by relevant legislation and regulations, including the Residential Tenancies Act 2010 (NSW).\n\n(c) accept the inclusions and condition of the Property, some of which were outlined in the Marketing Materials.\n\n( d) will complete the entry condition report as per regulations once I have entered the property.\n\n(e) release Inndeavor from all claims that I may have against Inndeavor howsoever arising from, relating to, associated with or concerning any facts in relation to the Marketing Materials, the Application, the RTA / OA and / or my decision to execute the RTA / OA.";
 let customerMode = false;
 let salesMode = false;
 let roleChosen = false;
@@ -449,15 +443,10 @@ function element(tag, text, className) {
 function field([key, label, english, type, required, wide]) {
   const wrap = element('label','',wide ? 'field wide' : 'field');
   const heading = element('span');
-  const title = document.createTextNode(label);
+  const title = document.createTextNode(t(label,english));
   heading.append(title);
   localized.push(() => { title.data = t(label,english); });
   if (required) heading.append(element('b',' *','required'));
-  if (type !== 'check') {
-    const subtitle = element('small',english);
-    heading.append(subtitle);
-    localized.push(() => { subtitle.hidden = language === 'en'; });
-  }
   wrap.append(heading);
   const control = element(Array.isArray(type) ? 'select' : type === 'textarea' ? 'textarea' : 'input');
   control.name = key;
@@ -746,7 +735,7 @@ form.addEventListener('submit',event=>{
   if (step < 4) return navigate(step+1);
   try {
     const pdf = buildReport();
-    const filename = `Inndeavor-Tenancy-Application-${t('CN','EN')}.pdf`;
+    const filename = 'Inndeavor-Tenancy-Application-EN.pdf';
     if (reportUrl) URL.revokeObjectURL(reportUrl);
     reportUrl = URL.createObjectURL(pdf);
     const download = element('a',t('下载 PDF','Download PDF'));
