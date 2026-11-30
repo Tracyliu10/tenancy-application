@@ -123,7 +123,7 @@ input[type=date]::-webkit-datetime-edit{min-width:0;padding:0}
 </form>
 </main>
 </div>
-<footer><span>INNDEAVOR · Tenancy Application <small>EN-PDF-04</small></span><span>Suite A, Level 13, UTS Central Building (CB02) 61 Broadway, Ultimo NSW 2007</span></footer>
+<footer><span>INNDEAVOR · Tenancy Application <small>EN-PDF-06</small></span><span>Suite A, Level 13, UTS Central Building (CB02) 61 Broadway, Ultimo NSW 2007</span></footer>
 </div>
 <script>
 let language = 'zh';
@@ -370,6 +370,7 @@ const stages = [
       ['property','房源地址','Property address','text',1,1],['postcode','房源邮编','Postcode','text',1],
       ['bedrooms','卧室数','Bedrooms','count'],['bathrooms','浴室数','Bathrooms','count'],['parking','车位数','Car spaces','count'],
       ['moveIn','期望入住日期','Preferred move-in date','date',1],
+      ['leaseEnd','期望止租日期','Preferred lease end date','date'],
       ['months','租期（月）','Lease term (months)','count',1],['rent','周租金（AUD）','Weekly rent (AUD)','money',1],['promotion','优惠（如有）','Promotion','text'],
       ['adults','成人数','Adults','count',1],['children','儿童数','Children','count',1],['ages','儿童年龄','Children’s ages','text'],
       ['inspected','租客是否已看房？','Has the tenant personally inspected the property?',['Yes','No'],1,1],
@@ -384,7 +385,7 @@ const stages = [
       ['furniture','需要家具吗？','Furniture required?',['Yes','No'],1],['appliances','需要电器吗？','Appliances required?',['Yes','No'],1],
     ]],
     ['联系方式 · Contact details',[
-      ['homePhone','住宅电话','Home phone','tel'],['mobile','手机号码','Mobile phone','tel',1],['workPhone','工作电话','Work phone','tel'],['fax','传真','Fax','tel'],
+      ['mobile','手机号码','Mobile phone','tel',1],
       ['email','电子邮箱','Email','email',1,1],['currentAddress','现住址','Current address','text',1,1],['currentPostcode','现住址邮编','Current postcode','text'],
     ]]
   ]},
@@ -681,6 +682,11 @@ function checkStage(index) {
       return false;
     }
   }
+  if (index === 0 && value('moveIn') && value('leaseEnd') && value('leaseEnd') < value('moveIn')) {
+    controls.get('leaseEnd').setCustomValidity(t('期望止租日期不能早于期望入住日期。','The preferred lease end date cannot be earlier than the preferred move-in date.'));
+    controls.get('leaseEnd').reportValidity();
+    return false;
+  }
   if (index === 3) {
     if (Number(value('holding')) > Number(value('rent'))) {
       notice.textContent = t('留房费不能超过一周租金，请与销售顾问核对金额。','The holding fee cannot exceed one week’s rent. Check the amount with your sales consultant.');
@@ -976,7 +982,7 @@ async function createSigningLink() {
     }
     const base = location.protocol === 'file:' ? 'https://apply.inndeavor.com/' : location.origin+location.pathname;
     const signingPage = new URL(base);
-    signingPage.searchParams.set('v','EN-PDF-04');
+    signingPage.searchParams.set('v','EN-PDF-06');
     signingPage.searchParams.set('lang',language);
     linkOutput.value = signingPage.href+suffix;
     linkOutput.hidden = false;
